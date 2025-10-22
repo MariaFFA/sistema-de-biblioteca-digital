@@ -16,7 +16,7 @@ ActiveRecord::Schema[7.2].define(version: 2025_10_21_233444) do
 
   create_table "jwt_denylists", force: :cascade do |t|
     t.string "jti"
-    t.datetime "expired_at"
+    t.datetime "exp", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["jti"], name: "index_jwt_denylists_on_jti"
