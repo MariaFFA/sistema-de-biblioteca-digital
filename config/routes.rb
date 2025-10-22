@@ -20,7 +20,7 @@ Rails.application.routes.draw do
       resources :people, only: [:create]
       resources :institutions, only: [:create]
 
-      resources :materials, only: [:create]
+      resources :materials, only: [:create, :index]
 
     end
   end

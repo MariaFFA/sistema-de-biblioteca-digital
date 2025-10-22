@@ -51,3 +51,6 @@ gem 'rack-cors'
 
 # Para serialização de dados em formato JSON:API
 gem 'jsonapi-serializer'
+
+# Para paginação de resultados
+gem 'kaminari'
