@@ -54,3 +54,6 @@ gem 'jsonapi-serializer'
 
 # Para paginação de resultados
 gem 'kaminari'
+
+# Para fazer chamadas a APIs externas
+gem 'httparty'
