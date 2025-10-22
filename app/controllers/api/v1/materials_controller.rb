@@ -1,4 +1,7 @@
 class Api::V1::MaterialsController < Api::V1::BaseController
+    before_action :set_material, only: [:update, :destroy]
+    before_action :check_permission, only: [:update, :destroy]
+
     def index
         @materials = Material.includes(:author)
 
@@ -33,39 +36,66 @@ class Api::V1::MaterialsController < Api::V1::BaseController
     end
   
     def create
-    material_type = material_params[:type]&.safe_constantize
-    
-    unless [Book, Article, Video].include?(material_type)
-      render json: { errors: "Tipo de material inválido. Deve ser 'Book', 'Article' ou 'Video'." },
-             status: :unprocessable_entity
-      return
+        material_type = material_params[:type]&.safe_constantize
+        
+        unless [Book, Article, Video].include?(material_type)
+        render json: { errors: "Tipo de material inválido. Deve ser 'Book', 'Article' ou 'Video'." },
+                status: :unprocessable_entity
+        return
+        end
+
+        @material = material_type.new(material_params.except(:type))
+        @material.user = current_user
+
+        if @material.save
+        render json: @material, status: :created
+        else
+        render json: { errors: @material.errors.full_messages },
+                status: :unprocessable_entity
+        end
     end
 
-    @material = material_type.new(material_params.except(:type))
-    @material.user = current_user
-
-    if @material.save
-      render json: @material, status: :created
-    else
-      render json: { errors: @material.errors.full_messages },
-             status: :unprocessable_entity
+    def update
+        if @material.update(material_params)
+            render json: @material, status: :ok
+        else
+            render json: { errors: @material.errors.full_messages },
+                status: :unprocessable_entity
+        end
     end
-  end
 
-  private
+    def destroy
+        @material.destroy
+        head :no_content 
+    end
 
-  def material_params
-    params.require(:material).permit(
-      :type,              
-      :title,
-      :description,
-      :status,
-      :author_id,
-      :author_type,
-      :isbn,
-      :numero_de_paginas,
-      :doi,
-      :duracao_minutos
-    )
-  end
+    private
+
+        def material_params
+            params.require(:material).permit(
+            :type,              
+            :title,
+            :description,
+            :status,
+            :author_id,
+            :author_type,
+            :isbn,
+            :numero_de_paginas,
+            :doi,
+            :duracao_minutos
+            )
+        end
+
+        def set_material
+            @material = Material.find(params[:id])
+        rescue ActiveRecord::RecordNotFound
+            render json: { error: "Material não encontrado" }, status: :not_found
+        end
+
+        def check_permission
+            if @material.user_id != current_user.id
+                render json: { error: "Não autorizado. Você não é o criador deste material." },
+                    status: :forbidden # Responde com 403 Forbidden
+            end
+        end
 end
