@@ -6,6 +6,8 @@ class User < ApplicationRecord
 
   include Devise::JWT::RevocationStrategies::Denylist
 
-  validates :email, presence: true, uniqueness: true, format: { with: URI::MailTo::EMAIL_REGEXP } [cite: 45]
-  validates :password, presence: true, length: { minimum: 6 } [cite: 45]
+  has_many :materials, dependent: :restrict_with_error
+
+  validates :email, presence: true, uniqueness: true, format: { with: URI::MailTo::EMAIL_REGEXP }
+  validates :password, presence: true, length: { minimum: 6 }
 end
