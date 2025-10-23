@@ -4,10 +4,10 @@ class VideoTest < ActiveSupport::TestCase
   def setup
     @user = users(:one)
     @person = Person.create!(nome: "Diretor Video", data_nascimento: Date.today - 50.years)
-    @valid_attributes = { 
-      title: "Vídeo Educacional", 
-      status: "publicado", 
-      author: @person, 
+    @valid_attributes = {
+      title: "Vídeo Educacional",
+      status: "publicado",
+      author: @person,
       user: @user,
       duracao_minutos: 15
     }

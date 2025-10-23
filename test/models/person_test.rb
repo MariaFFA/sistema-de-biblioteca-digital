@@ -1,10 +1,9 @@
 require "test_helper"
 
 class PersonTest < ActiveSupport::TestCase
-
   test "should save valid person" do
     person = Person.new(nome: "Nome Válido", data_nascimento: Date.today - 30.years)
-    assert person.save 
+    assert person.save
   end
 
   test "should not save person without nome" do

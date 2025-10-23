@@ -1,7 +1,6 @@
 require "test_helper"
 
 class InstitutionTest < ActiveSupport::TestCase
-
   test "should save valid institution" do
     institution = Institution.new(nome: "Instituição Válida", cidade: "Recife")
     assert institution.save
@@ -18,7 +17,7 @@ class InstitutionTest < ActiveSupport::TestCase
   end
 
   test "should not save institution with long nome" do
-    long_name = "a" * 121 
+    long_name = "a" * 121
     institution = Institution.new(nome: long_name, cidade: "Recife")
     assert_not institution.save, "Saved the institution with a long nome"
   end
@@ -34,7 +33,7 @@ class InstitutionTest < ActiveSupport::TestCase
   end
 
   test "should not save institution with long cidade" do
-    long_city = "a" * 81 
+    long_city = "a" * 81
     institution = Institution.new(nome: "Instituição Válida", cidade: long_city)
     assert_not institution.save, "Saved the institution with a long cidade"
   end

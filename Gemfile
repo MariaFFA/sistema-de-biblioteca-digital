@@ -44,19 +44,19 @@ group :development, :test do
 end
 
 # Para autenticação de usuários
-gem 'devise'
+gem "devise"
 
 # Para usar tokens JWT com o Devise
-gem 'devise-jwt'
+gem "devise-jwt"
 
 # Para lidar com CORS em APIs (permitir requisições de outras origens)
-gem 'rack-cors'
+gem "rack-cors"
 
 # Para serialização de dados em formato JSON:API
-gem 'jsonapi-serializer'
+gem "jsonapi-serializer"
 
 # Para paginação de resultados
-gem 'kaminari'
+gem "kaminari"
 
 # Para fazer chamadas a APIs externas
-gem 'httparty'
+gem "httparty"

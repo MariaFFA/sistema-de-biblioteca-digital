@@ -4,10 +4,10 @@ class ArticleTest < ActiveSupport::TestCase
   def setup
     @user = users(:one)
     @institution = Institution.create!(nome: "Inst Publicadora", cidade: "Recife")
-    @valid_attributes = { 
-      title: "Artigo Científico", 
-      status: "publicado", 
-      author: @institution, 
+    @valid_attributes = {
+      title: "Artigo Científico",
+      status: "publicado",
+      author: @institution,
       user: @user,
       doi: "10.1234/exemplo.5678"
     }

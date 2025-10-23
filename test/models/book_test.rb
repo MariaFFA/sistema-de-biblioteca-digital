@@ -1,17 +1,17 @@
 require "test_helper"
-require 'webmock/minitest' 
+require "webmock/minitest"
 
 class BookTest < ActiveSupport::TestCase
   def setup
     @user = users(:one)
     @person = Person.create!(nome: "Autor Livro", data_nascimento: Date.today - 40.years)
-    @valid_attributes = { 
-      title: "Livro Teste", 
-      status: "publicado", 
-      author: @person, 
+    @valid_attributes = {
+      title: "Livro Teste",
+      status: "publicado",
+      author: @person,
       user: @user,
       isbn: "1234567890123",
-      numero_de_paginas: 100 
+      numero_de_paginas: 100
     }
   end
 
@@ -43,7 +43,7 @@ class BookTest < ActiveSupport::TestCase
 
   test "should not save book without numero_de_paginas" do
     stub_request(:get, /openlibrary.org/).to_return(status: 200, body: {}.to_json)
-    
+
     book = Book.new(@valid_attributes.except(:numero_de_paginas))
     assert_not book.save, "Saved book without numero_de_paginas"
   end
@@ -70,17 +70,17 @@ class BookTest < ActiveSupport::TestCase
   # Teste da API Externa
 
   test "should fetch data from OpenLibrary if title is blank" do
-    stub_request(:get, /openlibrary.org/) 
-      .to_return(status: 200, body: { 
-        "ISBN:9876543210987": { 
-          title: "Título da API", 
-          number_of_pages: 250 
-        } 
-      }.to_json, headers: { 'Content-Type' => 'application/json' })
+    stub_request(:get, /openlibrary.org/)
+      .to_return(status: 200, body: {
+        "ISBN:9876543210987": {
+          title: "Título da API",
+          number_of_pages: 250
+        }
+      }.to_json, headers: { "Content-Type" => "application/json" })
 
     book = Book.new(@valid_attributes.except(:title, :numero_de_paginas).merge(isbn: "9876543210987"))
-    
-    assert book.valid? 
+
+    assert book.valid?
 
     assert_equal "Título da API", book.title
     assert_equal 250, book.numero_de_paginas

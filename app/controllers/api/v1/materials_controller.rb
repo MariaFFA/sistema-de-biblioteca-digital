@@ -1,6 +1,6 @@
 class Api::V1::MaterialsController < Api::V1::BaseController
-    before_action :set_material, only: [:update, :destroy]
-    before_action :check_permission, only: [:update, :destroy]
+    before_action :set_material, only: [ :update, :destroy ]
+    before_action :check_permission, only: [ :update, :destroy ]
 
     def index
         @materials = Material.all
@@ -34,11 +34,11 @@ class Api::V1::MaterialsController < Api::V1::BaseController
             }
         }, status: :ok
     end
-  
+
     def create
         material_type = material_params[:type]&.safe_constantize
-        
-        unless [Book, Article, Video].include?(material_type)
+
+        unless [ Book, Article, Video ].include?(material_type)
         render json: { errors: "Tipo de material inválido. Deve ser 'Book', 'Article' ou 'Video'." },
                 status: :unprocessable_entity
         return
@@ -48,7 +48,7 @@ class Api::V1::MaterialsController < Api::V1::BaseController
         @material.user = current_user
 
         if @material.save
-            render json: MaterialSerializer.new(@material).serializable_hash[:data][:attributes], 
+            render json: MaterialSerializer.new(@material).serializable_hash[:data][:attributes],
                    status: :created
         else
             render json: { errors: @material.errors.full_messages },
@@ -58,8 +58,8 @@ class Api::V1::MaterialsController < Api::V1::BaseController
 
     def update
         if @material.update(material_params)
-            render json: MaterialSerializer.new(@material).serializable_hash[:data][:attributes], 
-                status: :ok        
+            render json: MaterialSerializer.new(@material).serializable_hash[:data][:attributes],
+                status: :ok
         else
             render json: { errors: @material.errors.full_messages },
                 status: :unprocessable_entity
@@ -68,14 +68,14 @@ class Api::V1::MaterialsController < Api::V1::BaseController
 
     def destroy
         @material.destroy
-        head :no_content 
+        head :no_content
     end
 
     private
 
         def material_params
             params.require(:material).permit(
-            :type,              
+            :type,
             :title,
             :description,
             :status,

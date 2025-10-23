@@ -4,18 +4,18 @@ class SessionsController < Devise::SessionsController
 
   def respond_with(resource, _opts = {})
     render json: {
-      status: { code: 200, message: 'Login com sucesso.' },
+      status: { code: 200, message: "Login com sucesso." },
       data: { user: UserSerializer.new(resource).serializable_hash[:data][:attributes] }
     }, status: :ok
   end
 
   def respond_to_on_destroy
-    jwt_payload = JWT.decode(request.headers['Authorization'].split(' ')[1], 
+    jwt_payload = JWT.decode(request.headers["Authorization"].split(" ")[1],
                              Rails.application.credentials.devise_jwt_secret_key)
                              .first
-                             
-    current_user = User.find(jwt_payload['sub'])
-    
+
+    current_user = User.find(jwt_payload["sub"])
+
     if current_user
       render json: {
         status: 200,

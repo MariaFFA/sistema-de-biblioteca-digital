@@ -1,5 +1,4 @@
 class Api::V1::InstitutionsController < Api::V1::BaseController
-
   def create
     @institution = Institution.new(institution_params)
 

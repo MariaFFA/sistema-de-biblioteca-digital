@@ -1,10 +1,9 @@
 class Api::V1::PeopleController < Api::V1::BaseController
-
   def create
     @person = Person.new(person_params)
 
     if @person.save
-      render json: @person, status: :created 
+      render json: @person, status: :created
     else
       render json: { errors: @person.errors.full_messages },
              status: :unprocessable_entity

@@ -3,7 +3,7 @@ class Person < ApplicationRecord
 
   validates :nome, presence: true, length: { minimum: 3, maximum: 80 }
   validates :data_nascimento, presence: true
-  
+
   validate :data_nascimento_nao_pode_ser_futura
 
   private

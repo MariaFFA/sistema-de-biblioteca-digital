@@ -2,15 +2,15 @@ require "test_helper"
 
 class MaterialTest < ActiveSupport::TestCase
   def setup
-    @user = users(:one) 
+    @user = users(:one)
     @person = Person.create!(nome: "Autor Teste", data_nascimento: Date.today - 30.years)
   end
 
   test "should validate status inclusion" do
     material = Material.new(
-      title: "Título Teste", 
-      status: "status_invalido", 
-      author: @person, 
+      title: "Título Teste",
+      status: "status_invalido",
+      author: @person,
       user: @user
     )
     assert_not material.valid?
@@ -19,13 +19,13 @@ class MaterialTest < ActiveSupport::TestCase
 
   test "should save material with valid status" do
     material = Material.new(
-      title: "Título Válido", 
-      status: "rascunho", 
-      author: @person, 
+      title: "Título Válido",
+      status: "rascunho",
+      author: @person,
       user: @user
     )
     assert_nothing_raised do
-       material.save! 
+       material.save!
     end
   end
 
