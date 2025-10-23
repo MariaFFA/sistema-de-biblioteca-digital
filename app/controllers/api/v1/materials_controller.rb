@@ -3,7 +3,7 @@ class Api::V1::MaterialsController < Api::V1::BaseController
     before_action :check_permission, only: [:update, :destroy]
 
     def index
-        @materials = Material.includes(:author)
+        @materials = Material.all
 
         if params[:q].present?
             people_ids = Person.where("nome ILIKE :q", q: "%#{params[:q]}%").pluck(:id)
@@ -48,16 +48,18 @@ class Api::V1::MaterialsController < Api::V1::BaseController
         @material.user = current_user
 
         if @material.save
-        render json: @material, status: :created
+            render json: MaterialSerializer.new(@material).serializable_hash[:data][:attributes], 
+                   status: :created
         else
-        render json: { errors: @material.errors.full_messages },
-                status: :unprocessable_entity
+            render json: { errors: @material.errors.full_messages },
+                    status: :unprocessable_entity
         end
     end
 
     def update
         if @material.update(material_params)
-            render json: @material, status: :ok
+            render json: MaterialSerializer.new(@material).serializable_hash[:data][:attributes], 
+                status: :ok        
         else
             render json: { errors: @material.errors.full_messages },
                 status: :unprocessable_entity
