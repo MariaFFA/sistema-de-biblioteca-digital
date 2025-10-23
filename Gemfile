@@ -38,6 +38,9 @@ group :development, :test do
 
   # Omakase Ruby styling [https://github.com/rails/rubocop-rails-omakase/]
   gem "rubocop-rails-omakase", require: false
+
+  # Mocking HTTP requests in tests
+  gem "webmock"
 end
 
 # Para autenticação de usuários
