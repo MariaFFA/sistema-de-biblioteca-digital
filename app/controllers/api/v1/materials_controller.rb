@@ -23,15 +23,19 @@ class Api::V1::MaterialsController < Api::V1::BaseController
 
         @paginated_materials = @materials.page(params[:page]).per(params[:per_page] || 25)
 
+        materials_attributes = @paginated_materials.map do |material|
+        MaterialSerializer.new(material).serializable_hash[:data][:attributes]
+        end
+
         render json: {
-            materials: @paginated_materials,
-            meta: {
+        materials: materials_attributes,
+        meta: {
             current_page: @paginated_materials.current_page,
             next_page: @paginated_materials.next_page,
             prev_page: @paginated_materials.prev_page,
             total_pages: @paginated_materials.total_pages,
             total_count: @paginated_materials.total_count
-            }
+        }
         }, status: :ok
     end
 

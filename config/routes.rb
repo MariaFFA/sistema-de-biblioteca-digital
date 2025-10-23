@@ -15,8 +15,8 @@ Rails.application.routes.draw do
 
   namespace :api do
     namespace :v1 do
-      resources :people, only: [ :create ]
-      resources :institutions, only: [ :create ]
+      resources :people, only: [ :create, :index ]
+      resources :institutions, only: [ :create, :index ]
 
       resources :materials, only: [ :create, :index, :update, :destroy ]
     end

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biblioteca Digital - App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Biblioteca Digital</h1>
+        <button id="logout-button">Sair</button>
+    </header>
+
+    <main>
+        <h2>Materiais</h2>
+        <div id="search-area">
+            <input type="text" id="search-input" placeholder="Buscar por título, descrição, autor...">
+            <button id="search-button">Buscar</button>
+        </div>
+        <div id="materials-list">
+            <p>Carregando materiais...</p> 
+        </div>
+        <div id="pagination-controls">
+            </div>
+
+        <hr>
+
+        <h2>Adicionar Novo Material</h2>
+        <form id="add-material-form">
+            <label for="material-type">Tipo:</label>
+            <select id="material-type" required>
+                <option value="">--Selecione--</option>
+                <option value="Book">Livro</option>
+                <option value="Article">Artigo</option>
+                <option value="Video">Vídeo</option>
+            </select><br>
+
+            <label for="material-title">Título:</label>
+            <input type="text" id="material-title" required><br>
+
+            <label for="material-description">Descrição:</label>
+            <textarea id="material-description"></textarea><br>
+
+            <label for="material-status">Status:</label>
+            <select id="material-status" required>
+                <option value="rascunho">Rascunho</option>
+                <option value="publicado">Publicado</option>
+                <option value="arquivado">Arquivado</option>
+            </select><br>
+
+            <label for="material-author-type">Tipo Autor:</label>
+            <select id="material-author-type" required>
+                <option value="">--Selecione--</option>
+                <option value="Person">Pessoa</option>
+                <option value="Institution">Instituição</option>
+            </select><br>
+
+            <label for="material-author-id">Autor:</label>
+            <select id="material-author-id" required disabled>
+                <option value="">--Selecione o Tipo Primeiro--</option>
+                </select><br>
+
+            <div id="book-fields" class="specific-fields" style="display: none;">
+                <label for="material-isbn">ISBN:</label>
+                <input type="text" id="material-isbn" pattern="\d{13}" title="ISBN deve ter 13 dígitos numéricos"><br>
+                <label for="material-pages">Nº Páginas:</label>
+                <input type="number" id="material-pages" min="1"><br>
+            </div>
+
+            <div id="article-fields" class="specific-fields" style="display: none;">
+                <label for="material-doi">DOI:</label>
+                <input type="text" id="material-doi" pattern="10\.\d{4,9}/.*" title="Formato DOI: 10.xxxx/..." ><br>
+            </div>
+
+            <div id="video-fields" class="specific-fields" style="display: none;">
+                <label for="material-duration">Duração (min):</label>
+                <input type="number" id="material-duration" min="1"><br>
+            </div>
+
+            <button type="submit">Adicionar Material</button>
+            <p id="add-material-error" class="error-message"></p>
+            ```
+        </form>
+    </main>
+    
+    <script src="app.js"></script> </body>
+</html>
