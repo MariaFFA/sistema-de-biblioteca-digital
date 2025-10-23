@@ -2,6 +2,8 @@ require "test_helper"
 require "webmock/minitest"
 
 class Api::V1::MaterialsControllerTest < ActionDispatch::IntegrationTest
+  include Devise::Test::IntegrationHelpers
+
   def setup
     @user_one = users(:one)
     @user_two = users(:two)
@@ -39,20 +41,14 @@ class Api::V1::MaterialsControllerTest < ActionDispatch::IntegrationTest
     }
   end
 
-  def authenticate_user(user)
-    encoder = Warden::JWTAuth::UserEncoder.new
-    token, _payload = encoder.call(user, :user, nil)
-
-    { 'Authorization': "Bearer #{token}" }
-  end
-
   test "index should require authentication" do
     get api_v1_materials_url
     assert_response :unauthorized
   end
 
   test "index should return list of materials" do
-    get api_v1_materials_url, headers: authenticate_user(@user_one)
+    sign_in(@user_one)
+    get api_v1_materials_url
     assert_response :success
 
     json_response = JSON.parse(response.body)
@@ -61,7 +57,8 @@ class Api::V1::MaterialsControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "index should filter materials by query param 'q'" do
-    get api_v1_materials_url, params: { q: "User One" }, headers: authenticate_user(@user_one)
+    sign_in(@user_one)
+    get api_v1_materials_url, params: { q: "User One" }
     assert_response :success
     json_response = JSON.parse(response.body)
     assert_equal 1, json_response["materials"].count
@@ -69,21 +66,21 @@ class Api::V1::MaterialsControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "index should filter materials by author name via 'q'" do
-    get api_v1_materials_url, params: { q: "Autor de Teste" }, headers: authenticate_user(@user_one)
+    sign_in(@user_one)
+    get api_v1_materials_url, params: { q: "Autor de Teste" }
     assert_response :success
     json_response = JSON.parse(response.body)
     assert_equal 2, json_response["materials"].count
   end
 
   test "index should return empty list if query matches nothing" do
-    get api_v1_materials_url, params: { q: "NadaAVer" }, headers: authenticate_user(@user_one)
+    sign_in(@user_one)
+    get api_v1_materials_url, params: { q: "NadaAVer" }
     assert_response :success
     json_response = JSON.parse(response.body)
     assert_equal 0, json_response["materials"].count
     assert_equal 0, json_response["meta"]["total_count"]
   end
-
-  # Testes de create
 
   test "create should require authentication" do
     post api_v1_materials_url, params: @valid_book_params
@@ -92,9 +89,10 @@ class Api::V1::MaterialsControllerTest < ActionDispatch::IntegrationTest
 
   test "create should create book successfully with valid params and token" do
     stub_request(:get, /openlibrary.org/).to_return(status: 200, body: {}.to_json)
+    sign_in(@user_one)
 
     assert_difference("Material.count", 1) do
-      post api_v1_materials_url, params: @valid_book_params, headers: authenticate_user(@user_one), as: :json
+      post api_v1_materials_url, params: @valid_book_params, as: :json
     end
     assert_response :created
 
@@ -107,11 +105,12 @@ class Api::V1::MaterialsControllerTest < ActionDispatch::IntegrationTest
 
   test "create should return validation errors for invalid params" do
      stub_request(:get, /openlibrary.org/).to_return(status: 200, body: {}.to_json)
+     sign_in(@user_one)
 
      invalid_params = @valid_book_params.deep_merge(material: { title: "" })
 
      assert_no_difference("Material.count") do
-        post api_v1_materials_url, params: invalid_params, headers: authenticate_user(@user_one), as: :json
+       post api_v1_materials_url, params: invalid_params, as: :json
      end
      assert_response :unprocessable_entity
 
@@ -120,16 +119,15 @@ class Api::V1::MaterialsControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "create should return error for invalid material type" do
+    sign_in(@user_one)
     invalid_params = @valid_book_params.deep_merge(material: { type: "InvalidType" })
 
     assert_no_difference("Material.count") do
-      post api_v1_materials_url, params: invalid_params, headers: authenticate_user(@user_one), as: :json
+      post api_v1_materials_url, params: invalid_params, as: :json
     end
     assert_response :unprocessable_entity
     assert_includes JSON.parse(response.body)["errors"], "Tipo de material inválido."
   end
-
-  # Testes de update
 
   test "update should require authentication" do
     patch api_v1_material_url(@material_one), params: { material: { title: "Update" } }
@@ -137,17 +135,17 @@ class Api::V1::MaterialsControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "update should forbid update if user is not owner" do
+    sign_in(@user_two)
     patch api_v1_material_url(@material_one),
           params: { material: { title: "Update Tentativa" } },
-          headers: authenticate_user(@user_two),
           as: :json
     assert_response :forbidden
   end
 
   test "update should update successfully if user is owner" do
+    sign_in(@user_one)
     patch api_v1_material_url(@material_one),
           params: { material: { title: "Título Atualizado Pelo Dono", status: "arquivado" } },
-          headers: authenticate_user(@user_one),
           as: :json
     assert_response :ok
 
@@ -157,15 +155,13 @@ class Api::V1::MaterialsControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "update should return validation errors for invalid data" do
+     sign_in(@user_one)
      patch api_v1_material_url(@material_one),
            params: { material: { title: "" } },
-           headers: authenticate_user(@user_one),
            as: :json
      assert_response :unprocessable_entity
      assert_includes JSON.parse(response.body)["errors"], "Title can't be blank"
   end
-
-  # Testes de destroy(delete)
 
   test "destroy should require authentication" do
     delete api_v1_material_url(@material_one)
@@ -173,17 +169,17 @@ class Api::V1::MaterialsControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "destroy should forbid deletion if user is not owner" do
+     sign_in(@user_two)
      assert_no_difference("Material.count") do
-        delete api_v1_material_url(@material_one),
-               headers: authenticate_user(@user_two)
+       delete api_v1_material_url(@material_one)
      end
      assert_response :forbidden
   end
 
   test "destroy should delete successfully if user is owner" do
+    sign_in(@user_one)
     assert_difference("Material.count", -1) do
-      delete api_v1_material_url(@material_one),
-             headers: authenticate_user(@user_one)
+      delete api_v1_material_url(@material_one)
     end
     assert_response :no_content
   end

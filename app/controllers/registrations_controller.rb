@@ -14,7 +14,6 @@ class RegistrationsController < Devise::RegistrationsController
       render json: {
         status: { message: "Não foi possível criar o usuário.",
                   errors: resource.errors.full_messages },
-        status: :unprocessable_entity
       }, status: :unprocessable_entity
     end
   end
