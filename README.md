@@ -25,7 +25,7 @@ API RESTful desenvolvida em Ruby on Rails para gerenciar uma plataforma de bibli
 * [x] Consumo de API externa (OpenLibrary) para auto-preenchimento de dados de Livros via ISBN.
 * [x] Testes automatizados para Modelos e Controllers.
 * [x] Documentação (este README).
-* [ ] Deploy online.
+* [x] Deploy online.
 * [ ] (Opcional) GraphQL.
 * [ ] (Opcional) Documentação Interativa (Swagger/Rswag).
 * [ ] (Opcional) Mini Frontend.
@@ -237,3 +237,11 @@ Para rodar testes de um arquivo específico:
 rails test test/models/nome_do_modelo_test.rb
 rails test test/controllers/api/v1/nome_do_controller_test.rb
 ```
+
+
+## 🚀 Deploy
+
+A API está disponível online através do Render:
+[https://sistema-de-biblioteca-digital.onrender.com/](https://sistema-de-biblioteca-digital.onrender.com/) 
+
+Lembre-se que endpoints como `/api/v1/materials` requerem um token JWT obtido via `POST /login`.
