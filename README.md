@@ -59,7 +59,7 @@ Instruções para configurar o ambiente e rodar o projeto localmente.
         # 1. Abra para edição (adicione a chave :devise_jwt_secret_key se não existir)
         EDITOR="code --wait" rails credentials:edit
         # 2. Gere um novo segredo em outro terminal
-        rake secret
+        rails secret
         # 3. Cole o segredo no arquivo aberto e salve/feche.
         ```
     * Verifique o arquivo `config/database.yml`. A configuração padrão deve funcionar se você criou um usuário Postgres com o mesmo nome do seu usuário Linux/WSL. Se não, ajuste o `username` e `password`.
